@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lili Gadhi 😜</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Comic Sans MS', cursive;
+    background: linear-gradient(120deg,#ffb6c1,#ffd1dc,#ffc0cb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Floating cartoon animation */
+.funny{
+    position:absolute;
+    font-size:40px;
+    animation: float 6s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes float{
+    0%{ transform:translateY(100vh) rotate(0deg); }
+    100%{ transform:translateY(-10vh) rotate(360deg); }
+}
+
+/* Main Box */
+.box{
+    position:relative;
+    z-index:5;
+    background:rgba(255,255,255,0.85);
+    padding:30px;
+    width:320px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+.cartoon{
+    font-size:60px;
+    animation:bounce 0.7s infinite alternate;
+}
+
+@keyframes bounce{
+    from{transform:translateY(0);}
+    to{transform:translateY(-12px);}
+}
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:15px;
+    border-radius:8px;
+    border:1px solid #999;
+    font-size:1.1rem;
+    text-align:center;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 22px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#subBtn,#yesBtn{
+    background:#ff69b4;
+    color:#000;
+}
+
+#noBtn{
+    background:#555;
+    color:#fff;
+    position:relative;
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- Funny floating cartoons -->
+<div class="funny" style="left:10%">☺️</div>
+<div class="funny" style="left:30%; animation-delay:1s;">😂</div>
+<div class="funny" style="left:50%; animation-delay:2s;">😅</div>
+<div class="funny" style="left:70%; animation-delay:3s;">🙂</div>
+<div class="funny" style="left:90%; animation-delay:4s;">🙃</div>
+
+<!-- Password Screen -->
+<div id="passScreen" class="box">
+    <div class="cartoon">🙃</div>
+    <p>Password do jo wo ghadha diya ha wo wala or agar nahi diya to recvast karo asa to ham open hoge nahi 😪</p>
+    <input type="password" id="passInput" placeholder="Code...">
+    <br>
+    <button id="subBtn" onclick="checkPass()">ENTER</button>
+</div>
+
+<!-- Sorry Screen -->
+<div id="sorryScreen" class="box hidden">
+    <div class="cartoon">🙂</div>
+    <h2>Thank you miss lili ✨🎀☺️</h2>
+    <p>ham kitna accha  baccha ha na mujhe maf kar do wo sab to anjane me ho gaya tha m a good boy no ko tap mat karna ☺️</p>
+    <div style="margin-top:25px;">
+        <button id="yesBtn" onclick="alert('mana Kiya tha na ham no ko tap karne se par nahi isko to 🙆🏻 koi na !')">Yes</button>
+        <button id="noBtn" onmouseover="moveButton()">No</button>
+    </div>
+</div>
+
+<script>
+function checkPass(){
+    if(document.getElementById("passInput").value==="0512"){
+        passScreen.classList.add("hidden");
+        sorryScreen.classList.remove("hidden");
+    }else{
+        alert("Galat hai🤦🏻 wo ghadha sa puch lo ");
+    }
+}
+
+function moveButton(){
+    const btn=document.getElementById("noBtn");
+    btn.style.position="fixed";
+    btn.style.left=Math.random()*(window.innerWidth-80)+"px";
+    btn.style.top=Math.random()*(window.innerHeight-40)+"px";
+}
+</script>
+
+</body>
+</html>
